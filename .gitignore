@@ -1,0 +1,13 @@
+# Local / accidental
+.DS_Store
+*.log
+e-err.log
+e-out.log
+forge-*.log
+*.zip
+.env
+.env.*
+!.env.example
+
+# Editor (optional — remove if you want to share settings)
+# .vscode/

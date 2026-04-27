@@ -1,0 +1,14 @@
+{
+  "name": "computer-use-2",
+  "private": true,
+  "description": "Workspace root — the Electron app lives in ./pilot",
+  "scripts": {
+    "start": "npm --prefix pilot start",
+    "start:lowmem": "npm --prefix pilot run start:lowmem",
+    "dev": "npm run install:pilot && npm start",
+    "install:pilot": "npm --prefix pilot install",
+    "lint": "npm --prefix pilot run lint",
+    "package": "npm --prefix pilot run package",
+    "make": "npm --prefix pilot run make"
+  }
+}
