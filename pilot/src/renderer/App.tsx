@@ -58,6 +58,16 @@ function BrowserPreviewNotice() {
         <code className="rounded bg-muted px-1 py-0.5 text-xs">window.pilot</code> comes
         from Electron&apos;s preload script, so it is not available in a normal browser tab.
       </p>
+      <p className="max-w-md text-pretty text-sm text-muted-foreground">
+        You can still watch a recorded session play on a simulated desktop. Nothing on
+        this computer is clicked or typed, and no model is called.
+      </p>
+      <a
+        className="rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/80"
+        href="?replay=notes-three-step"
+      >
+        Open the replay demo
+      </a>
     </div>
   );
 }
@@ -355,7 +365,17 @@ export function App() {
   return <PilotApp pilot={pilot} />;
 }
 
-function PilotApp({ pilot }: { pilot: PilotBridge }) {
+/**
+ * The Pilot window. `embedded` lets it fill a parent box instead of the whole
+ * screen (used by the replay demo, which shows a panel beside it).
+ */
+export function PilotApp({
+  pilot,
+  embedded = false,
+}: {
+  pilot: PilotBridge;
+  embedded?: boolean;
+}) {
   const [agentStateSnapshot, setAgentStateSnapshot] = useState<AgentStateSnapshot>(
     { status: 'idle', pausedAt: null },
   );
@@ -750,7 +770,12 @@ function PilotApp({ pilot }: { pilot: PilotBridge }) {
   }
 
   return (
-    <div className="flex h-screen w-screen flex-col bg-background text-foreground">
+    <div
+      className={cn(
+        'flex flex-col bg-background text-foreground',
+        embedded ? 'h-full w-full' : 'h-screen w-screen',
+      )}
+    >
       <header className="flex h-12 shrink-0 items-stretch border-b border-border bg-card/90">
         <div className="titlebar-no-drag flex min-w-0 items-center gap-2 px-3">
           <span className="text-sm font-semibold tracking-tight">Pilot</span>

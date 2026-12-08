@@ -8,6 +8,8 @@
     "dev": "npm run install:pilot && npm start",
     "install:pilot": "npm --prefix pilot install",
     "lint": "npm --prefix pilot run lint",
+    "test": "npm --prefix pilot test",
+    "replay": "npm --prefix pilot run replay",
     "package": "npm --prefix pilot run package",
     "make": "npm --prefix pilot run make"
   }

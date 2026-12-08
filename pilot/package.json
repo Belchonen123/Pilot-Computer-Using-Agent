@@ -13,6 +13,12 @@
     "make": "electron-forge make",
     "publish": "electron-forge publish",
     "lint": "eslint --ext .ts,.tsx .",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:replay",
+    "test:replay": "tsc -p tsconfig.replay-test.json && node --test .replay-test/tests/replay/replay.test.js",
+    "replay:build": "node scripts/build-replay.cjs",
+    "replay:serve": "node scripts/serve-replay.cjs",
+    "replay": "npm run replay:build && npm run replay:serve",
     "bundle-review": "node scripts/bundle-for-review.cjs"
   },
   "keywords": [],

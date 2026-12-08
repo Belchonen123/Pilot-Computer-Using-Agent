@@ -29,6 +29,7 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     "src/types/**/*.d.ts",
+    "tests/**/*.ts",
     "forge.config.ts",
     "webpack.*.ts"
   ]

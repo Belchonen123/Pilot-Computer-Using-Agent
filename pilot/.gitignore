@@ -90,3 +90,7 @@ typings/
 
 # Electron-Forge
 out/
+
+# Replay demo (compiled tests and the static preview build)
+.replay-test/
+replay-preview/
