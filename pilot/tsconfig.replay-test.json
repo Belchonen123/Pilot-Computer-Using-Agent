@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": ".replay-test",
+    "rootDir": ".",
+    "sourceMap": false,
+    "noEmit": false,
+    "types": ["node"]
+  },
+  "include": ["tests/replay/**/*.ts", "src/types/**/*.d.ts"]
+}
